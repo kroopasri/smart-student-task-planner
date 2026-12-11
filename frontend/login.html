@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to Smart Student Task Planner to organize coursework, exam deadlines, and daily study schedules.">
+  <title>Sign In | Smart Student Task Planner</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <!-- Left Hero Pane -->
+    <div class="auth-hero-pane">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div class="brand-title">Smart Student Planner</div>
+      </div>
+
+      <div class="auth-hero-content">
+        <div class="hero-pill">
+          <i class="fas fa-sparkles"></i> Academic Productivity Platform
+        </div>
+        <h1 class="hero-headline">Master your courses, deadlines, and schedule.</h1>
+        <p class="hero-subtitle">
+          Designed specifically for college students. Prioritize high-impact assignments, eliminate overdue work, and achieve academic excellence.
+        </p>
+
+        <div class="hero-features">
+          <div class="hero-feature-item">
+            <span class="feature-check"><i class="fas fa-check"></i></span>
+            <span>Smart task recommendations based on priority and deadlines</span>
+          </div>
+          <div class="hero-feature-item">
+            <span class="feature-check"><i class="fas fa-check"></i></span>
+            <span>Interactive monthly deadline calendar and visual productivity tracking</span>
+          </div>
+          <div class="hero-feature-item">
+            <span class="feature-check"><i class="fas fa-check"></i></span>
+            <span>Secure account storage with BCrypt and Spring Security</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-footer">
+        &copy; 2026 Smart Student Task Planner. College Project Demonstration Edition.
+      </div>
+    </div>
+
+    <!-- Right Form Pane -->
+    <div class="auth-form-pane">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2 class="auth-title">Student Login</h2>
+          <p class="auth-subtitle">Enter your college credentials to access your planner.</p>
+        </div>
+
+        <!-- Quick Demo Student Helper Button -->
+        <button type="button" class="demo-badge-btn" id="btn-fill-demo">
+          <span><i class="fas fa-user-graduate" style="margin-right: 6px;"></i> Fill Demo Student</span>
+          <span class="tag">One-Click</span>
+        </button>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">College Email <span class="required">*</span></label>
+            <input type="email" id="login-email" class="form-control" placeholder="e.g. student@college.edu" required autocomplete="email">
+            <div class="form-error" id="email-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password <span class="required">*</span></label>
+            <div class="password-field-wrapper">
+              <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+              <button type="button" class="password-toggle-btn" id="toggle-pwd-btn" aria-label="Toggle password visibility">
+                <i class="far fa-eye" id="toggle-pwd-icon"></i>
+              </button>
+            </div>
+            <div class="form-error" id="password-error"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btn-submit-login" style="width: 100%; padding: 12px; margin-top: 10px;">
+            <span id="btn-login-text">Sign In to Dashboard</span>
+            <div class="spinner" id="login-spinner" style="display: none;"></div>
+          </button>
+        </form>
+
+        <div class="auth-footer-text">
+          Don't have an account yet? <a href="register.html">Register here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    auth.redirectIfAuthenticated();
+
+    const toggleBtn = document.getElementById('toggle-pwd-btn');
+    const pwdInput = document.getElementById('login-password');
+    const eyeIcon = document.getElementById('toggle-pwd-icon');
+
+    toggleBtn.addEventListener('click', () => {
+      const isPwd = pwdInput.type === 'password';
+      pwdInput.type = isPwd ? 'text' : 'password';
+      eyeIcon.className = isPwd ? 'far fa-eye-slash' : 'far fa-eye';
+    });
+
+    document.getElementById('btn-fill-demo').addEventListener('click', () => {
+      document.getElementById('login-email').value = 'student@college.edu';
+      document.getElementById('login-password').value = 'password123';
+      ui.showToast('Demo student credentials populated!', 'info', 2500);
+    });
+
+    const loginForm = document.getElementById('login-form');
+    const submitBtn = document.getElementById('btn-submit-login');
+    const loginText = document.getElementById('btn-login-text');
+    const loginSpinner = document.getElementById('login-spinner');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      if (!email || !password) {
+        ui.showToast('Please enter both email and password', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      loginText.style.display = 'none';
+      loginSpinner.style.display = 'inline-block';
+
+      try {
+        await auth.login(email, password);
+        ui.showToast('Login successful! Redirecting...', 'success', 2000);
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 600);
+      } catch (err) {
+        ui.showToast(err.message, 'error');
+        submitBtn.disabled = false;
+        loginText.style.display = 'inline';
+        loginSpinner.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

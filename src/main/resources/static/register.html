@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register as a new student on Smart Student Task Planner to track coursework and academic schedules.">
+  <title>Student Registration | Smart Student Task Planner</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <div class="auth-wrapper">
+    <!-- Left Hero Pane -->
+    <div class="auth-hero-pane">
+      <div class="auth-brand">
+        <div class="brand-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div class="brand-title">Smart Student Planner</div>
+      </div>
+
+      <div class="auth-hero-content">
+        <div class="hero-pill">
+          <i class="fas fa-user-plus"></i> Join Your Academic Workspace
+        </div>
+        <h1 class="hero-headline">Start your semester with confidence and clarity.</h1>
+        <p class="hero-subtitle">
+          Create your personalized student account. Track assignments by subject, receive smart priority recommendations, and never miss an exam deadline.
+        </p>
+
+        <div class="hero-features">
+          <div class="hero-feature-item">
+            <span class="feature-check"><i class="fas fa-check"></i></span>
+            <span>Personal task isolation — only you can view your coursework</span>
+          </div>
+          <div class="hero-feature-item">
+            <span class="feature-check"><i class="fas fa-check"></i></span>
+            <span>BCrypt password encryption & Spring Security token auth</span>
+          </div>
+          <div class="hero-feature-item">
+            <span class="feature-check"><i class="fas fa-check"></i></span>
+            <span>Smart deadline warnings for tasks approaching within 48 hours</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-footer">
+        &copy; 2026 Smart Student Task Planner. College Project Demonstration Edition.
+      </div>
+    </div>
+
+    <!-- Right Form Pane -->
+    <div class="auth-form-pane">
+      <div class="auth-card" style="max-width: 480px; padding: 36px 40px;">
+        <div class="auth-header" style="margin-bottom: 22px;">
+          <h2 class="auth-title">Create Account</h2>
+          <p class="auth-subtitle">Fill in your academic profile details to get started.</p>
+        </div>
+
+        <form id="register-form">
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name <span class="required">*</span></label>
+            <input type="text" id="reg-name" class="form-control" placeholder="e.g. Maya Sharma" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">College Email <span class="required">*</span></label>
+            <input type="email" id="reg-email" class="form-control" placeholder="e.g. maya@college.edu" required autocomplete="email">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label class="form-label" for="reg-dept">Department</label>
+              <select id="reg-dept" class="form-control">
+                <option value="Computer Science & Engineering">Computer Science</option>
+                <option value="Information Technology">Information Tech</option>
+                <option value="Electronics & Communication">Electronics & Comm</option>
+                <option value="Mechanical Engineering">Mechanical Eng</option>
+                <option value="Civil Engineering">Civil Eng</option>
+                <option value="Business Administration">Business Admin</option>
+                <option value="Data Science & AI">Data Science & AI</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reg-sem">Semester</label>
+              <select id="reg-sem" class="form-control">
+                <option value="Semester 1">Semester 1</option>
+                <option value="Semester 2">Semester 2</option>
+                <option value="Semester 3">Semester 3</option>
+                <option value="Semester 4">Semester 4</option>
+                <option value="Semester 5" selected>Semester 5</option>
+                <option value="Semester 6">Semester 6</option>
+                <option value="Semester 7">Semester 7</option>
+                <option value="Semester 8">Semester 8</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password <span class="required">*</span></label>
+            <div class="password-field-wrapper">
+              <input type="password" id="reg-password" class="form-control" placeholder="Create a secure password (min 6 chars)" required minlength="6" autocomplete="new-password">
+              <button type="button" class="password-toggle-btn" id="reg-toggle-pwd-btn" aria-label="Toggle password">
+                <i class="far fa-eye" id="reg-toggle-pwd-icon"></i>
+              </button>
+            </div>
+            
+            <!-- Live Strength Meter -->
+            <div class="password-strength">
+              <div class="strength-bar">
+                <div class="strength-progress" id="strength-progress"></div>
+              </div>
+              <span class="strength-text" id="strength-text">Password strength: enter password</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btn-submit-register" style="width: 100%; padding: 12px; margin-top: 10px;">
+            <span id="btn-reg-text">Complete Student Registration</span>
+            <div class="spinner" id="reg-spinner" style="display: none;"></div>
+          </button>
+        </form>
+
+        <div class="auth-footer-text">
+          Already registered? <a href="login.html">Sign In here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    // Redirect if already authenticated
+    auth.redirectIfAuthenticated();
+
+    // Password visibility toggle
+    const toggleBtn = document.getElementById('reg-toggle-pwd-btn');
+    const pwdInput = document.getElementById('reg-password');
+    const eyeIcon = document.getElementById('reg-toggle-pwd-icon');
+
+    toggleBtn.addEventListener('click', () => {
+      const isPwd = pwdInput.type === 'password';
+      pwdInput.type = isPwd ? 'text' : 'password';
+      eyeIcon.className = isPwd ? 'far fa-eye-slash' : 'far fa-eye';
+    });
+
+    // Password strength check
+    const strengthBar = document.getElementById('strength-progress');
+    const strengthText = document.getElementById('strength-text');
+
+    pwdInput.addEventListener('input', (e) => {
+      const val = e.target.value;
+      let score = 0;
+      if (val.length >= 6) score++;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val) && /[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      if (val.length === 0) {
+        strengthBar.style.width = '0%';
+        strengthText.textContent = 'Password strength: enter password';
+        strengthText.style.color = 'var(--text-muted)';
+      } else if (score <= 1) {
+        strengthBar.style.width = '25%';
+        strengthBar.style.backgroundColor = '#EF4444';
+        strengthText.textContent = 'Weak password';
+        strengthText.style.color = '#EF4444';
+      } else if (score === 2) {
+        strengthBar.style.width = '50%';
+        strengthBar.style.backgroundColor = '#F59E0B';
+        strengthText.textContent = 'Fair password';
+        strengthText.style.color = '#F59E0B';
+      } else if (score === 3) {
+        strengthBar.style.width = '75%';
+        strengthBar.style.backgroundColor = '#3B82F6';
+        strengthText.textContent = 'Good password';
+        strengthText.style.color = '#3B82F6';
+      } else {
+        strengthBar.style.width = '100%';
+        strengthBar.style.backgroundColor = '#10B981';
+        strengthText.textContent = 'Strong password! 🛡️';
+        strengthText.style.color = '#10B981';
+      }
+    });
+
+    // Handle Registration Submission
+    const regForm = document.getElementById('register-form');
+    const submitBtn = document.getElementById('btn-submit-register');
+    const regText = document.getElementById('btn-reg-text');
+    const regSpinner = document.getElementById('reg-spinner');
+
+    regForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const department = document.getElementById('reg-dept').value;
+      const semester = document.getElementById('reg-sem').value;
+      const password = document.getElementById('reg-password').value;
+
+      if (!name || !email || !password) {
+        ui.showToast('Please fill in all required fields', 'error');
+        return;
+      }
+
+      if (password.length < 6) {
+        ui.showToast('Password must be at least 6 characters long', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      regText.style.display = 'none';
+      regSpinner.style.display = 'inline-block';
+
+      try {
+        await auth.register({ name, email, department, semester, password });
+        ui.showToast('Registration successful! Welcome to your planner 🎉', 'success', 2500);
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 800);
+      } catch (err) {
+        ui.showToast(err.message, 'error');
+        submitBtn.disabled = false;
+        regText.style.display = 'inline';
+        regSpinner.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

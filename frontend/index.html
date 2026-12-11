@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Student Task Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+</head>
+<body style="display: flex; align-items: center; justify-content: center; height: 100vh; background: #0B1120;">
+  <div style="text-align: center; color: #FFFFFF;">
+    <div class="spinner" style="width: 36px; height: 36px; border-width: 3px; border-top-color: #6366F1; margin-bottom: 16px;"></div>
+    <h2 style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700;">Smart Student Task Planner</h2>
+    <p style="color: #94A3B8; font-size: 0.9rem; margin-top: 6px;">Loading your workspace...</p>
+  </div>
+
+  <script>
+    if (auth.isAuthenticated()) {
+      window.location.replace('dashboard.html');
+    } else {
+      window.location.replace('login.html');
+    }
+  </script>
+</body>
+</html>

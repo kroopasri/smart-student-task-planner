@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage all your academic tasks, assignments, exams, and projects with filters, sorting, and search.">
+  <title>My Tasks | Smart Student Task Planner</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tasks.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div>
+          <div class="brand-text">StudentPlanner</div>
+          <span class="brand-badge">College Edition</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Navigation</div>
+        <a href="dashboard.html" class="nav-item">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="tasks.html" class="nav-item active">
+          <i class="fas fa-tasks"></i>
+          <span>My Tasks</span>
+        </a>
+        <a href="calendar.html" class="nav-item">
+          <i class="far fa-calendar-alt"></i>
+          <span>Calendar View</span>
+        </a>
+        
+        <div class="nav-section-title" style="margin-top: 14px;">Account</div>
+        <a href="profile.html" class="nav-item">
+          <i class="far fa-user-circle"></i>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-student-card">
+          <div class="student-avatar">AM</div>
+          <div class="student-info">
+            <div class="student-name sidebar-student-name">Alex Morgan</div>
+            <div class="student-dept sidebar-student-dept">Computer Science</div>
+          </div>
+          <button class="btn-logout-icon" title="Sign Out">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="btn-sidebar-toggle" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h1 class="page-title">Coursework & Tasks</h1>
+        </div>
+
+        <div class="header-right">
+          <div class="header-date-badge">
+            <i class="far fa-calendar"></i>
+            <span>Wednesday, Oct 14, 2026</span>
+          </div>
+
+          <button class="btn btn-primary" onclick="openCreateTaskModal()">
+            <i class="fas fa-plus"></i>
+            <span>Add Task</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <div class="tasks-toolbar">
+          <div class="toolbar-top-row">
+            <div class="search-box-wrapper">
+              <i class="fas fa-search search-icon"></i>
+              <input type="text" id="search-input" class="search-input" placeholder="Search tasks by title, subject, or description...">
+              <button class="search-clear-btn" id="btn-clear-search" aria-label="Clear search">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+
+            <div class="toolbar-actions">
+              <span class="badge" id="tasks-count-badge" style="background: #F1F5F9; color: var(--text-main); font-size: 0.82rem; padding: 6px 12px;">
+                Loading...
+              </span>
+
+              <div class="view-mode-group">
+                <button type="button" class="view-mode-btn active" id="view-grid-btn" title="Grid Card View">
+                  <i class="fas fa-th-large"></i> Grid
+                </button>
+                <button type="button" class="view-mode-btn" id="view-table-btn" title="Data Table View">
+                  <i class="fas fa-list"></i> Table
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="toolbar-filters-row">
+            <select id="filter-status" class="filter-select">
+              <option value="">All Statuses</option>
+              <option value="PENDING">Pending</option>
+              <option value="IN_PROGRESS">In Progress</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
+
+            <select id="filter-priority" class="filter-select">
+              <option value="">All Priorities</option>
+              <option value="HIGH">High Priority</option>
+              <option value="MEDIUM">Medium Priority</option>
+              <option value="LOW">Low Priority</option>
+            </select>
+
+            <select id="filter-category" class="filter-select">
+              <option value="">All Categories</option>
+              <option value="ASSIGNMENT">Assignment</option>
+              <option value="EXAM">Exam / Quiz</option>
+              <option value="PROJECT">Project</option>
+              <option value="DAILY_SCHEDULE">Daily Study</option>
+              <option value="OTHER">Other</option>
+            </select>
+
+            <select id="filter-subject" class="filter-select">
+              <option value="">All Subjects</option>
+            </select>
+
+            <select id="sort-by" class="filter-select">
+              <option value="dueDate">Sort by: Deadline (Earliest)</option>
+              <option value="priority">Sort by: Priority (High to Low)</option>
+              <option value="title">Sort by: Title (A-Z)</option>
+              <option value="createdAt">Sort by: Recently Added</option>
+            </select>
+
+            <button type="button" class="btn-reset-filters" id="btn-reset-filters">
+              <i class="fas fa-undo"></i> Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <div class="tasks-grid" id="tasks-grid-container">
+          <div class="empty-state" style="grid-column: 1 / -1;">
+            <div class="spinner" style="border-top-color: var(--primary-600); margin-bottom: 12px;"></div>
+            <p>Loading your coursework...</p>
+          </div>
+        </div>
+
+        <div class="tasks-table-card hidden" id="tasks-table-container">
+          <table class="tasks-table">
+            <thead>
+              <tr>
+                <th style="width: 40px;"></th>
+                <th>Task Title</th>
+                <th>Subject</th>
+                <th>Category</th>
+                <th>Deadline</th>
+                <th>Priority</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tasks-table-body">
+              <tr><td colspan="7" style="text-align: center; padding: 20px;">Loading tasks...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title" id="task-modal-title">Add New Task</h3>
+        <button class="modal-close" onclick="ui.closeModal('task-modal')">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form id="task-modal-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="modal-task-title">Task Title <span class="required">*</span></label>
+            <input type="text" id="modal-task-title" class="form-control" placeholder="e.g. Data Structures AVL Tree Assignment" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label class="form-label" for="modal-task-subject">Subject / Course <span class="required">*</span></label>
+              <input type="text" id="modal-task-subject" class="form-control" placeholder="e.g. Data Structures" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="modal-task-category">Category</label>
+              <select id="modal-task-category" class="form-control">
+                <option value="ASSIGNMENT">Assignment</option>
+                <option value="EXAM">Exam / Quiz</option>
+                <option value="PROJECT">Project</option>
+                <option value="DAILY_SCHEDULE">Daily Study</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label class="form-label" for="modal-task-due">Due Date & Time <span class="required">*</span></label>
+              <input type="datetime-local" id="modal-task-due" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="modal-task-priority">Priority Level</label>
+              <select id="modal-task-priority" class="form-control">
+                <option value="HIGH">High Priority</option>
+                <option value="MEDIUM" selected>Medium Priority</option>
+                <option value="LOW">Low Priority</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="modal-task-status">Status</label>
+            <select id="modal-task-status" class="form-control">
+              <option value="PENDING" selected>Pending</option>
+              <option value="IN_PROGRESS">In Progress</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="modal-task-desc">Description / Instructions</label>
+            <textarea id="modal-task-desc" class="form-control" placeholder="Add assignment details, submission links, or revision notes..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="ui.closeModal('task-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="task-modal-submit-btn">
+            Create Task
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/tasks.js"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Task Planner Dashboard - Monitor your coursework, assignments, smart recommendations, and study deadlines.">
+  <title>Dashboard | Smart Student Task Planner</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <div>
+          <div class="brand-text">StudentPlanner</div>
+          <span class="brand-badge">College Edition</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Navigation</div>
+        <a href="dashboard.html" class="nav-item active">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="tasks.html" class="nav-item">
+          <i class="fas fa-tasks"></i>
+          <span>My Tasks</span>
+        </a>
+        <a href="calendar.html" class="nav-item">
+          <i class="far fa-calendar-alt"></i>
+          <span>Calendar View</span>
+        </a>
+        
+        <div class="nav-section-title" style="margin-top: 14px;">Account</div>
+        <a href="profile.html" class="nav-item">
+          <i class="far fa-user-circle"></i>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-student-card">
+          <div class="student-avatar">AM</div>
+          <div class="student-info">
+            <div class="student-name sidebar-student-name">Alex Morgan</div>
+            <div class="student-dept sidebar-student-dept">Computer Science</div>
+          </div>
+          <button class="btn-logout-icon" title="Sign Out">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="btn-sidebar-toggle" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h1 class="page-title">Academic Dashboard</h1>
+        </div>
+
+        <div class="header-right">
+          <div class="header-date-badge">
+            <i class="far fa-calendar"></i>
+            <span>Wednesday, Oct 14, 2026</span>
+          </div>
+
+          <button class="btn btn-primary" onclick="ui.openModal('task-modal')">
+            <i class="fas fa-plus"></i>
+            <span>New Task</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="app-content">
+        <!-- 1. Welcome Banner -->
+        <section class="welcome-banner">
+          <div class="welcome-content">
+            <h2 class="welcome-greeting" id="dash-greeting">Welcome back!</h2>
+            <p class="welcome-motivational" id="dash-motivational">
+              <i class="fas fa-quote-left" style="opacity: 0.7;"></i> Loading your personalized academic insights...
+            </p>
+            <div class="welcome-date-text">
+              <i class="fas fa-chart-line"></i> Keep your momentum going and conquer this week's deadlines.
+            </div>
+          </div>
+
+          <button class="btn banner-action-btn" onclick="ui.openModal('task-modal')">
+            <i class="fas fa-plus-circle"></i> Add Coursework
+          </button>
+        </section>
+
+        <!-- 2. Four Key Stat Cards Grid -->
+        <section class="stats-grid">
+          <div class="card stat-card card-total">
+            <div class="stat-info">
+              <span class="stat-label">Total Coursework</span>
+              <span class="stat-value" id="stat-total-tasks">-</span>
+              <span class="stat-subtext"><i class="fas fa-book-open"></i> Logged assignments</span>
+            </div>
+            <div class="stat-icon-wrapper">
+              <i class="fas fa-folder-open"></i>
+            </div>
+          </div>
+
+          <div class="card stat-card card-pending">
+            <div class="stat-info">
+              <span class="stat-label">Pending / In Progress</span>
+              <span class="stat-value" id="stat-pending-tasks">-</span>
+              <span class="stat-subtext"><i class="fas fa-hourglass-half"></i> Requiring action</span>
+            </div>
+            <div class="stat-icon-wrapper">
+              <i class="fas fa-clock"></i>
+            </div>
+          </div>
+
+          <div class="card stat-card card-completed">
+            <div class="stat-info">
+              <span class="stat-label">Completed Tasks</span>
+              <span class="stat-value" id="stat-completed-tasks">-</span>
+              <span class="stat-subtext"><i class="fas fa-check-circle"></i> Accomplished</span>
+            </div>
+            <div class="stat-icon-wrapper">
+              <i class="fas fa-check-double"></i>
+            </div>
+          </div>
+
+          <div class="card stat-card card-overdue">
+            <div class="stat-info">
+              <span class="stat-label">Overdue Tasks</span>
+              <span class="stat-value" id="stat-overdue-tasks">-</span>
+              <span class="stat-subtext"><i class="fas fa-exclamation-circle"></i> Urgent attention</span>
+            </div>
+            <div class="stat-icon-wrapper">
+              <i class="fas fa-bell"></i>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Smart Recommendation Hero Card -->
+        <section class="recommendation-card" id="smart-recommendation-container">
+          <div style="padding: 16px; color: var(--text-muted);">
+            <div class="spinner" style="border-top-color: var(--primary-600); margin-right: 8px;"></div>
+            Computing smart task recommendation...
+          </div>
+        </section>
+
+        <!-- 4. Two Columns: Weekly Chart & Upcoming Deadlines -->
+        <div class="dashboard-columns">
+          <!-- Left Column -->
+          <div style="display: flex; flex-direction: column; gap: 24px;">
+            <div class="card widget-card">
+              <div class="widget-header">
+                <div>
+                  <h3 class="widget-title">Weekly Productivity Distribution</h3>
+                  <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">
+                    Completed tasks vs. Deadlines over the past 7 days
+                  </p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 12px; font-size: 0.78rem;">
+                  <span style="display: flex; align-items: center; gap: 4px; color: #4F46E5; font-weight: 600;">
+                    <span style="width: 10px; height: 10px; border-radius: 2px; background: #4F46E5;"></span> Completed
+                  </span>
+                  <span style="display: flex; align-items: center; gap: 4px; color: #94A3B8; font-weight: 600;">
+                    <span style="width: 10px; height: 10px; border-radius: 2px; background: #CBD5E1;"></span> Due
+                  </span>
+                </div>
+              </div>
+
+              <div class="chart-container">
+                <canvas id="weeklyChartCanvas"></canvas>
+              </div>
+
+              <div class="progress-widget-row">
+                <div class="progress-widget-info">
+                  <span class="progress-widget-title">Today's Academic Progress</span>
+                  <span class="progress-widget-desc">Tasks due or accomplished today</span>
+                </div>
+                <span style="font-weight: 700; color: var(--primary-600);" id="dash-today-percent">0%</span>
+              </div>
+              <div class="progress-bar-outer">
+                <div class="progress-bar-inner" id="dash-today-progress" style="width: 0%;"></div>
+              </div>
+
+              <div class="progress-widget-row" style="margin-top: 10px; border-top: none; padding-top: 6px;">
+                <div class="progress-widget-info">
+                  <span class="progress-widget-title">Overall Semester Completion Rate</span>
+                  <span class="progress-widget-desc">Cumulative ratio of completed coursework</span>
+                </div>
+                <span style="font-weight: 700; color: #10B981;" id="dash-overall-percent">0%</span>
+              </div>
+              <div class="progress-bar-outer">
+                <div class="progress-bar-inner" id="dash-overall-progress" style="width: 0%; background: linear-gradient(135deg, #10B981 0%, #34D399 100%);"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div>
+            <div class="card widget-card">
+              <div class="widget-header">
+                <div>
+                  <h3 class="widget-title">Approaching Deadlines</h3>
+                  <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2px;">
+                    Assignments & exams due in the next 7 days
+                  </p>
+                </div>
+                <a href="tasks.html" style="font-size: 0.82rem; color: var(--primary-600); font-weight: 600;">
+                  View All <i class="fas fa-chevron-right" style="font-size: 0.7rem;"></i>
+                </a>
+              </div>
+
+              <div class="deadline-list" id="dash-upcoming-list">
+                <div style="text-align: center; padding: 20px; color: var(--text-muted);">
+                  Loading upcoming tasks...
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Quick Add Task Modal -->
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Create New Task</h3>
+        <button class="modal-close" onclick="ui.closeModal('task-modal')">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form id="quick-task-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="task-title">Task Title <span class="required">*</span></label>
+            <input type="text" id="task-title" class="form-control" placeholder="e.g. Operating Systems: Process Scheduling Lab" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label class="form-label" for="task-subject">Subject / Course <span class="required">*</span></label>
+              <input type="text" id="task-subject" class="form-control" placeholder="e.g. Operating Systems" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="task-category">Category</label>
+              <select id="task-category" class="form-control">
+                <option value="ASSIGNMENT">Assignment</option>
+                <option value="EXAM">Exam / Quiz</option>
+                <option value="PROJECT">Project</option>
+                <option value="DAILY_SCHEDULE">Daily Study</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group">
+              <label class="form-label" for="task-due-date">Due Date & Time <span class="required">*</span></label>
+              <input type="datetime-local" id="task-due-date" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="task-priority">Priority Level</label>
+              <select id="task-priority" class="form-control">
+                <option value="HIGH">High Priority</option>
+                <option value="MEDIUM" selected>Medium Priority</option>
+                <option value="LOW">Low Priority</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="task-desc">Description / Instructions</label>
+            <textarea id="task-desc" class="form-control" placeholder="Add assignment guidelines, requirements, or study notes..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="ui.closeModal('task-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-check"></i> Create Task
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
